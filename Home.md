@@ -19,7 +19,7 @@ Requirements
 Read [Requirements](http://collab.kpsn.org/display/tc/Requirements)
 
 In case you choose Linux, we recommend to use Debian 8, it's the Linux we use to test compilations.  
-Remember 6.x branches are alpha, only intended for development, we don't recommend this branch to run a server, use git clone -b 3.3.5 http://github.com/TrinityCore/TrinityCore to obtain a playable branch.  
+Remember master branch is beta, only intended for development, we don't recommend this branch to run a server, use git clone -b 3.3.5 http://github.com/TrinityCore/TrinityCore to obtain a playable branch.  
 
 Contributing
 ============
