@@ -18,7 +18,7 @@ Requirements
 
 Read [Requirements](http://collab.kpsn.org/display/tc/Requirements)
 
-In case you choose Linux, we recommend to use Debian 8, it's the Linux we use to test compilations.  
+In case you choose Linux, we recommend to use Debian 9, it's the Linux we use to test compilations.  
 Remember master branch is beta, only intended for development, we don't recommend this branch to run a server, use git clone -b 3.3.5 http://github.com/TrinityCore/TrinityCore to obtain a playable branch.  
 
 Contributing
@@ -27,7 +27,6 @@ Contributing
 When creating patches read:
 - [TrinityCore Development Standards](http://www.trinitycore.org/f/topic/6-trinitycore-developing-standards/)
 - [WDB Fields](http://www.trinitycore.org/f/topic/58-wdb-fields/)
-- [Git Squash](https://ariejan.net/2011/07/05/git-squash-your-latests-commits-into-one/)
 
 We suggest you to create one branch for each `C++` based fix: on that way you can continue creating more fixes without having to wait to get one pull request merged.  
 For the `SQL` files of `C++` based fixes the naming schema is: `YYYY_MM_DD_ii_database.sql`, where `YYYY_MM_DD` is the date of the fix, `ii_database` is the *ith* sql created that day for `database`. 
