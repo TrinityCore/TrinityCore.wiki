@@ -1,7 +1,7 @@
 Wiki
 ====
 
-The wiki is located at [https://community.trinitycore.org](https://community.trinitycore.org).
+The wiki is located at [https://trinitycore.atlassian.net/](https://trinitycore.atlassian.net/).
 
 You are welcome to create an account and help us improve and extend the wiki.
 
