@@ -5,11 +5,66 @@ For SQL fixes:
 - don't hardcode guids.
 - don't DELETE + INSERT to update only few fields of one row.
 - don't use database names.
+
+```sql
+-- Wrong:
+UPDATE `world`.`creature`
+
+-- Correct:
+UPDATE `creature`
+```
+
 - don't put ' around numbers.
+
+```sql
+-- Wrong:
+DELETE FROM `creature` WHERE `guid` = '91235' AND `id` = '19307';
+INSERT INTO `creature` (`guid`, `id`, `map`, `zoneId`, `areaId`, `spawnMask`, `phaseMask`, `modelid`, `equipment_id`, `position_x`, `position_y`, `position_z`, `orientation`, `spawntimesecs`, `wander_distance`, `currentwaypoint`, `curhealth`, `curmana`, `MovementType`, `npcflag`, `unit_flags`, `dynamicflags`, `ScriptName`, `VerifiedBuild`) VALUES
+('91235','19307','557','0','0','3','1','0','0','-372.748','-147.504','-0.979576','1.17386','7200','5','0','30004','0','1','0','0','0','','0');
+
+-- Correct:
+DELETE FROM `creature` WHERE `guid` = 91235 AND `id` = 19307;
+INSERT INTO `creature` (`guid`, `id`, `map`, `zoneId`, `areaId`, `spawnMask`, `phaseMask`, `modelid`, `equipment_id`, `position_x`, `position_y`, `position_z`, `orientation`, `spawntimesecs`, `wander_distance`, `currentwaypoint`, `curhealth`, `curmana`, `MovementType`, `npcflag`, `unit_flags`, `dynamicflags`, `ScriptName`, `VerifiedBuild`) VALUES
+(91235,19307,557,0,0,3,1,0,0,-372.748,-147.504,-0.979576,1.17386,7200,5,0,30004,0,1,0,0,0,'',0);
+```
+
 - don't put ( ) if they aren't needed.
+
+```sql
+-- Wrong:
+DELETE FROM `smart_scripts` WHERE (`entryorguid` = 23094 AND `source_type` = 0);
+
+-- Correct:
+DELETE FROM `smart_scripts` WHERE `entryorguid` = 23094 AND `source_type` = 0;
+```
+
 - use only 1 DELETE + INSERT when we add multiple items to one table, unless you are scripting multiple creatures.
+
+```sql
+-- Wrong:
+DELETE FROM `creature_questender` WHERE `id` = 28012 AND `quest` IN (13126, 13127);
+INSERT INTO `creature_questender` (`id`, `quest`) VALUES (28012,13126);
+INSERT INTO `creature_questender` (`id`, `quest`) VALUES (28012,13127);
+
+-- Correct:
+DELETE FROM `creature_questender` WHERE `id` = 28012 AND `quest` IN (13126, 13127);
+INSERT INTO `creature_questender` (`id`, `quest`) VALUES
+(28012,13126),
+(28012,13127);
+```
+
 - put default values on every new column we want to add on that way we can make smallers inserts.
 - start fix by -- in case some previous sql misses proper ending.
 - DELETE by guid AND entry to be sure we don't delete existing spawns.
+
+```sql
+-- Wrong:
+DELETE FROM `creature` WHERE `guid` = 91235;
+DELETE FROM `gameobject` WHERE `guid` = 54235;
+
+-- Correct:
+DELETE FROM `creature` WHERE `guid` = 91235 AND `id` = 19307;
+DELETE FROM `gameobject` WHERE `guid` = 54235 AND `id` = 181401;
+```
 
 Find an example of a proper SQL Fix filled issue at \<to be filled\>
