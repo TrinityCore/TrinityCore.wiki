@@ -3,7 +3,32 @@ For SQL fixes:
 - don't modify WDB fields without supply one sniff of those fields (censure guids, character names, anything blizzard can use to identify source)
 - don't use pull requests for sql only fixes, unless it's to fix one existing unable to apply file.
 - don't hardcode guids.
+
+In 3.3.5 creature guid range is between 1 and 250000, gameobject guid range is between 1 and 200000
+```sql
+-- Wrong:
+DELETE FROM `creature` WHERE `guid` = 50000000 AND `id` = 19307;
+INSERT INTO `creature` (`guid`, `id`, `map`, `zoneId`, `areaId`, `spawnMask`, `phaseMask`, `modelid`, `equipment_id`, `position_x`, `position_y`, `position_z`, `orientation`, `spawntimesecs`, `wander_distance`, `currentwaypoint`, `curhealth`, `curmana`, `MovementType`, `npcflag`, `unit_flags`, `dynamicflags`, `ScriptName`, `VerifiedBuild`) VALUES
+(50000000,19307,557,0,0,3,1,0,0,-372.748,-147.504,-0.979576,1.17386,7200,5,0,30004,0,1,0,0,0,'',0);
+
+-- Correct:
+DELETE FROM `creature` WHERE `guid` = 91235 AND `id` = 19307;
+INSERT INTO `creature` (`guid`, `id`, `map`, `zoneId`, `areaId`, `spawnMask`, `phaseMask`, `modelid`, `equipment_id`, `position_x`, `position_y`, `position_z`, `orientation`, `spawntimesecs`, `wander_distance`, `currentwaypoint`, `curhealth`, `curmana`, `MovementType`, `npcflag`, `unit_flags`, `dynamicflags`, `ScriptName`, `VerifiedBuild`) VALUES
+(91235,19307,557,0,0,3,1,0,0,-372.748,-147.504,-0.979576,1.17386,7200,5,0,30004,0,1,0,0,0,'',0);
+```
+
 - don't DELETE + INSERT to update only few fields of one row.
+
+```sql
+-- Wrong:
+DELETE FROM `gameobject_loot_template` WHERE `Entry` = 28682 AND `Item` = 35723 AND `Reference` = 0;
+INSERT INTO `gameobject_loot_template` (`Entry`, `Item`, `Reference`, `Chance`, `QuestRequired`, `LootMode`, `GroupId`, `MinCount`, `MaxCount`, `Comment`) VALUES
+(28682,35723,0,100,0,1,0,1,1,NULL);
+
+-- Correct:
+UPDATE `gameobject_loot_template` SET `Chance` = 100 WHERE `Entry` = 28682 AND `Item` = 35723 AND `Reference` = 0;
+```
+
 - don't use database names.
 
 ```sql
