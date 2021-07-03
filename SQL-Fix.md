@@ -2,6 +2,7 @@ For SQL fixes:
 - search for existing issues, if a bug report exist for the issue you are trying to fix and it's opened post there.
 - don't modify WDB fields without supply one sniff of those fields (censure guids, character names, anything blizzard can use to identify source)
 - don't use pull requests for sql only fixes, unless it's to fix one existing unable to apply file.
+- start fix by -- in case some previous sql misses proper ending.
 - don't hardcode guids.
 
 In 3.3.5 creature guid range is between 1 and 250000, gameobject guid range is between 1 and 200000
@@ -78,8 +79,17 @@ INSERT INTO `creature_questender` (`id`, `quest`) VALUES
 (28012,13127);
 ```
 
-- put default values on every new column we want to add on that way we can make smallers inserts.
-- start fix by -- in case some previous sql misses proper ending.
+- always include columns in every INSERT INTO statement
+
+```sql
+-- Wrong:
+INSERT INTO `gameobject_loot_template` VALUES (28682,35723,0,100,0,1,0,1,1,NULL);
+
+-- Correct:
+INSERT INTO `gameobject_loot_template` (`Entry`, `Item`, `Reference`, `Chance`, `QuestRequired`, `LootMode`, `GroupId`, `MinCount`, `MaxCount`, `Comment`) VALUES
+(28682,35723,0,100,0,1,0,1,1,NULL);
+```
+
 - DELETE by guid AND entry to be sure we don't delete existing spawns.
 
 ```sql
