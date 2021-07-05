@@ -1,9 +1,17 @@
 For SQL fixes:
-- search for existing issues, if a bug report exist for the issue you are trying to fix and it's opened post there.
-- don't modify WDB fields without supply one sniff of those fields (censure guids, character names, anything blizzard can use to identify source)
-- don't use pull requests for sql only fixes, unless it's to fix one existing unable to apply file.
-- start fix by -- in case some previous sql misses proper ending.
-- don't hardcode guids.
+- search for existing issues. If a bug report exists for the issue you are trying to fix, and it's open, post your suggestion there
+
+We prefer to post suggestions in already open issues since they usually contain useful info such as comments from contributors, fixes, links to various sources
+
+- always start suggestion by -- in case previous SQL file has no newline
+
+```sql
+--
+UPDATE `creature` SET `wander_distance` = 5, `MovementType` = 1 WHERE `guid` = 91235 AND `id` = 19307;
+```
+
+- don't modify WDB fields without providing sniffs of those fields (censure guids, character names, anything blizzard can use to identify source)
+- don't hardcode guids (use guid from fixed guid range when adding new objects or creatures)
 
 In 3.3.5 creature guid range is between 1 and 250000, gameobject guid range is between 1 and 200000
 ```sql
@@ -18,7 +26,7 @@ INSERT INTO `creature` (`guid`, `id`, `map`, `zoneId`, `areaId`, `spawnMask`, `p
 (91235,19307,557,0,0,3,1,0,0,-372.748,-147.504,-0.979576,1.17386,7200,5,0,30004,0,1,0,0,0,'',0);
 ```
 
-- don't DELETE + INSERT to update only few fields of one row.
+- don't DELETE + INSERT to update only few fields of one row
 
 ```sql
 -- Wrong:
@@ -30,7 +38,7 @@ INSERT INTO `gameobject_loot_template` (`Entry`, `Item`, `Reference`, `Chance`, 
 UPDATE `gameobject_loot_template` SET `Chance` = 100 WHERE `Entry` = 28682 AND `Item` = 35723 AND `Reference` = 0;
 ```
 
-- don't use database names.
+- don't use database names
 
 ```sql
 -- Wrong:
@@ -40,7 +48,7 @@ UPDATE `world`.`creature`
 UPDATE `creature`
 ```
 
-- don't put ' around numbers.
+- don't use ' around numbers
 
 ```sql
 -- Wrong:
@@ -54,7 +62,7 @@ INSERT INTO `creature` (`guid`, `id`, `map`, `zoneId`, `areaId`, `spawnMask`, `p
 (91235,19307,557,0,0,3,1,0,0,-372.748,-147.504,-0.979576,1.17386,7200,5,0,30004,0,1,0,0,0,'',0);
 ```
 
-- don't put ( ) if they aren't needed.
+- don't use ( ) if they aren't needed
 
 ```sql
 -- Wrong:
@@ -64,7 +72,7 @@ DELETE FROM `smart_scripts` WHERE (`entryorguid` = 23094 AND `source_type` = 0);
 DELETE FROM `smart_scripts` WHERE `entryorguid` = 23094 AND `source_type` = 0;
 ```
 
-- use only 1 DELETE + INSERT when we add multiple items to one table, unless you are scripting multiple creatures.
+- use only one INSERT INTO statement when you add multiple rows to one table, unless you are scripting multiple creatures
 
 ```sql
 -- Wrong:
@@ -79,7 +87,7 @@ INSERT INTO `creature_questender` (`id`, `quest`) VALUES
 (28012,13127);
 ```
 
-- always include columns in every INSERT INTO statement
+- always include column names in every INSERT INTO statement
 
 ```sql
 -- Wrong:
@@ -90,7 +98,20 @@ INSERT INTO `gameobject_loot_template` (`Entry`, `Item`, `Reference`, `Chance`, 
 (28682,35723,0,100,0,1,0,1,1,NULL);
 ```
 
-- DELETE by guid AND entry to be sure we don't delete existing spawns.
+- always make every INSERT INTO statement runnable twice (delete what you insert even if row does not exist, don't use REPLACE INTO)
+
+```sql
+-- Wrong:
+INSERT INTO `smart_scripts` (`entryorguid`,`source_type`,`id`,`link`,`event_type`,`event_phase_mask`,`event_chance`,`event_flags`,`event_param1`,`event_param2`,`event_param3`,`event_param4`,`event_param5`,`action_type`,`action_param1`,`action_param2`,`action_param3`,`action_param4`,`action_param5`,`action_param6`,`target_type`,`target_param1`,`target_param2`,`target_param3`,`target_param4`,`target_x`,`target_y`,`target_z`,`target_o`,`comment`) VALUES
+(181148,1,0,0,70,0,100,0,2,0,0,0,0,41,3000,0,0,0,0,0,1,0,0,0,0,0,0,0,0,"Mummified Troll Remains - On Gameobject State Changed - Delayed Despawn");
+
+-- Correct:
+DELETE FROM `smart_scripts` WHERE `entryorguid` = 181148 AND `source_type` = 1;
+INSERT INTO `smart_scripts` (`entryorguid`,`source_type`,`id`,`link`,`event_type`,`event_phase_mask`,`event_chance`,`event_flags`,`event_param1`,`event_param2`,`event_param3`,`event_param4`,`event_param5`,`action_type`,`action_param1`,`action_param2`,`action_param3`,`action_param4`,`action_param5`,`action_param6`,`target_type`,`target_param1`,`target_param2`,`target_param3`,`target_param4`,`target_x`,`target_y`,`target_z`,`target_o`,`comment`) VALUES
+(181148,1,0,0,70,0,100,0,2,0,0,0,0,41,3000,0,0,0,0,0,1,0,0,0,0,0,0,0,0,"Mummified Troll Remains - On Gameobject State Changed - Delayed Despawn");
+```
+
+- DELETE by guid AND id to be sure we don't delete existing spawns
 
 ```sql
 -- Wrong:
