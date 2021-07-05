@@ -28,6 +28,7 @@ INSERT INTO `creature` (`guid`, `id`, `map`, `zoneId`, `areaId`, `spawnMask`, `p
 
 - don't DELETE + INSERT to update only few fields of one row
 
+Re-inserting a whole row to change one or more fields makes it harder to review and track changes. Reasonable only if all data is going to be changed(only few tables such as `smart_scripts`)
 ```sql
 -- Wrong:
 DELETE FROM `gameobject_loot_template` WHERE `Entry` = 28682 AND `Item` = 35723 AND `Reference` = 0;
@@ -40,6 +41,7 @@ UPDATE `gameobject_loot_template` SET `Chance` = 100 WHERE `Entry` = 28682 AND `
 
 - don't use database names
 
+Some users can name their `world` database differently. If database name is set directly in SQL file, that file will throw error
 ```sql
 -- Wrong:
 UPDATE `world`.`creature`
